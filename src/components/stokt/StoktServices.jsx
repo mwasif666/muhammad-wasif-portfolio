@@ -226,7 +226,7 @@ function DeferredServiceVideo({ art, videoIndex }) {
     const section = video.closest("section") || video;
     let timer;
     const start = () => {
-      timer = window.setTimeout(() => setCanLoad(true), videoIndex * 450);
+      timer = window.setTimeout(() => setCanLoad(true), videoIndex * 220);
     };
 
     if (typeof IntersectionObserver === "undefined") {
@@ -257,7 +257,7 @@ function DeferredServiceVideo({ art, videoIndex }) {
       ref={ref}
       className={styles.mobileVideo}
       src={canLoad ? art.src : undefined}
-      poster={canLoad ? art.poster : undefined}
+      poster={art.poster}
       autoPlay
       muted
       loop
