@@ -104,10 +104,9 @@
 
 /* ------------------------------------------------------------- act two -- */
 
-/* The panel never fades — it is parked under the viewport and slides up into
-   the centre, so the only thing hiding it is the viewport's own clipping.
-   This transform is just the pre-GSAP resting spot; the timeline replaces it
-   with an exact pixel offset on the first frame. */
+/* The quote enters from beneath the viewport, stays centred while its
+   text reveals, then leaves before the service cards enter. The timeline
+   replaces this initial resting transform once GSAP initializes. */
 .quote {
   z-index: 3;
   display: grid;
@@ -168,8 +167,7 @@
 
 /* ----------------------------------------------------------- act three -- */
 
-/* Above `.quote` (3), so the cards travel over the parked panel rather than
-   disappearing behind it. */
+/* Service cards occupy their own phase after the quote exits. */
 .rail {
   position: relative;
   z-index: 4;
@@ -179,9 +177,7 @@
   opacity: 0;
 }
 
-/* The stage used to carry its own bloom to give the card glass something to
-   refract. It now passes over the quote panel and its glow, which does that
-   job — a second bloom on top would only haze the copy the cards cross. */
+/* The cards retain their glass styling without reintroducing a heavy blur. */
 
 .track {
   position: absolute;
@@ -303,7 +299,7 @@
 .cardCopy p {
   max-width: 78cqw;
   margin: 0 auto;
-  color: rgba(239, 236, 232, 0.49);
+  color: rgba(239, 236, 232, 0.72);
   font-size: 3.26cqw;
   font-weight: 400;
   line-height: 1.43;
@@ -499,7 +495,11 @@
 }
 
 @media (max-width: 860px) {
-  .hero h2 { font-size: clamp(1.1rem, 4.7vw, 3.9rem); }
+  .hero h2 {
+    font-size: clamp(1.35rem, 5.65vw, 2.4rem);
+    white-space: normal;
+    text-wrap: balance;
+  }
   .quoteText { font-size: clamp(1rem, 3.9vw, 1.3rem); }
   .cardCopy { padding: 11cqw 6cqw 0; }
   .cardCopy h3 {

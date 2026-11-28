@@ -1,5 +1,6 @@
 .section {
-  --journey-pad-top: clamp(4rem, 8.2vh, 6.4rem);
+  /* Keep the title below the floating navigation on laptop screens. */
+  --journey-pad-top: clamp(7.15rem, 14vh, 8.6rem);
   --journey-pad-bottom: clamp(2.5rem, 6vh, 4.5rem);
   --journey-heading-size: clamp(2.6rem, 4.4vw, 5.4rem);
   --journey-heading-gap: clamp(1.6rem, 3.6vh, 3rem);
@@ -87,7 +88,7 @@
   line-height: 1.06;
   letter-spacing: -0.045em;
   text-align: center;
-  /* A second line would eat into the panels and overlap the cards. */
+  /* Keep the desktop title on one line, below the fixed header. */
   white-space: nowrap;
   text-shadow: 0 0 1.4rem rgba(89, 192, 231, 0.16);
   will-change: transform, opacity;
