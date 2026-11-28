@@ -314,7 +314,7 @@
   z-index: 2;
   width: 100%;
   /* Allow the section heading to enter below the floating navigation. */
-  padding: clamp(5.75rem, 9vh, 7rem) 0 150px;
+  padding: clamp(8rem, 12vh, 9rem) 0 150px;
   overflow: hidden;
   background-position: center center;
   background-size: cover;
