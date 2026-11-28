@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
 const DIM = "rgba(244, 240, 236, 0.16)";
 const LIT = "rgba(250, 248, 245, 1)";
@@ -45,6 +45,23 @@ export default function useServicesTimeline({
   railRef,
   trackRef,
 }) {
+  const [mediaVersion, setMediaVersion] = useState(0);
+
+  // The animation uses a different layout below 860px. Rebuild it when
+  // crossing that breakpoint; otherwise resizing leaves the desktop GSAP
+  // transforms attached to mobile cards and makes the text appear faded.
+  useEffect(() => {
+    const narrow = window.matchMedia("(max-width: 860px)");
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const onChange = () => setMediaVersion((version) => version + 1);
+    narrow.addEventListener("change", onChange);
+    reduced.addEventListener("change", onChange);
+    return () => {
+      narrow.removeEventListener("change", onChange);
+      reduced.removeEventListener("change", onChange);
+    };
+  }, []);
+
   useEffect(() => {
     const section = sectionRef.current;
     const hero = heroRef.current;
@@ -217,5 +234,5 @@ export default function useServicesTimeline({
       ctx.revert();
       section.style.removeProperty("height");
     };
-  }, [heroRef, quoteRef, railRef, sectionRef, trackRef, wordsRef]);
+  }, [heroRef, quoteRef, railRef, sectionRef, trackRef, wordsRef, mediaVersion]);
 }
