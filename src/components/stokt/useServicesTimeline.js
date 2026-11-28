@@ -26,11 +26,10 @@ const HIDDEN_AT = 0.7;
  * Three acts scrubbed off one sticky viewport:
  *
  *   1. the hero holds, then lifts away
- *   2. a glass panel slides up from under the viewport and parks dead centre,
- *      where it stays for the rest of the section while its copy fills word by
- *      word
- *   3. the cards rise from under the stage and travel up over the parked
- *      panel through three lanes — left, right, then centre — each released as
+ *   2. a glass panel slides up from under the viewport and parks centrally
+ *      while its copy fills word by word, then moves out of view
+ *   3. the cards rise into the now-clear stage through three lanes, each
+ *      released as
  *      the card two ahead of it clears the top edge, so two or three are always
  *      in frame at once
  *
@@ -110,8 +109,8 @@ export default function useServicesTimeline({
     // below, so they are worked out once here.
     const fillStart = 3.55;
     const fillEnd = fillStart + Math.max(words.length - 1, 0) * FILL_STEP + FILL_EACH;
-    // The panel never leaves, so this is simply the beat at which act three is
-    // cued rather than the start of an exit.
+    // The panel holds for the full read, then clears before the service
+    // cards enter. This prevents the moving cards obscuring quote text.
     const handover = fillEnd + HOLD_AFTER_FILL;
     const frontDuration = handover + 0.9;
 
@@ -154,8 +153,7 @@ export default function useServicesTimeline({
         1.5,
       );
 
-      // Centre hold — nothing moves the panel while the copy fills, one word at
-      // a time, so it reads as pinned for the whole of the read.
+      // Keep the panel still until every word has had time to fill.
       tl.fromTo(
         words,
         { color: DIM },
@@ -163,9 +161,17 @@ export default function useServicesTimeline({
         fillStart,
       );
 
-      // Act 3 — the stage fades up over the parked panel, then the cards start
-      // rising through it.
-      tl.fromTo(rail, { opacity: 0 }, { opacity: 1, duration: 0.6 }, handover + 0.15);
+      // Move the quote fully away *before* any card can reach it.
+      // The original timeline kept it pinned beneath the cards, making
+      // their contents overlap and appear broken on laptop screens.
+      tl.to(
+        quote,
+        { y: () => -offstage(), opacity: 0, duration: 0.66, ease: "power2.inOut" },
+        handover,
+      );
+
+      // Reveal the cards only as the previous panel finishes leaving.
+      tl.fromTo(rail, { opacity: 0 }, { opacity: 1, duration: 0.42 }, handover + 0.4);
 
       // CSS puts each card on its lane with `left`; this pulls it back onto that
       // centre line, leaving `y` as the only thing the scrub has to drive.
