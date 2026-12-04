@@ -116,7 +116,9 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--journey-gap);
-  width: min(84vw, 90rem, calc((100svh - var(--journey-reserve)) * 1.9));
+  --panel-width: min(84vw, 90rem, calc((100svh - var(--journey-reserve)) * 1.9));
+  --card-width: calc((var(--panel-width) - 2 * var(--journey-gap)) / 3);
+  width: var(--panel-width);
   /* Snapped to a multiple of 6 so the three columns land on whole pixels —
      fractional column widths antialias into a hairline seam at each cut. */
   width: round(
@@ -287,8 +289,10 @@
   transform: rotateY(180deg);
   display: flex;
   flex-direction: column;
-  /* Fixed vertical zones avoid icons overlapping headings during the flip. */
-  padding: clamp(1.25rem, 2vw, 1.9rem);
+  /* Scale the contents to the actual card, not the screen width.
+     Short laptop viewports shrink the montage even on wide screens. */
+  gap: clamp(.55rem, calc(var(--card-width) * .055), 1.5rem);
+  padding: clamp(.75rem, calc(var(--card-width) * .10), 1.9rem);
   box-sizing: border-box;
 }
 
@@ -371,11 +375,9 @@
   z-index: 3;
   top: auto;
   left: auto;
-  margin-bottom: auto;
-  /* Lordicon draws inside a padded 500×500 artboard, so the box runs larger
-     than the inline icons it replaced to land on the same optical size. */
-  width: clamp(2.6rem, 3.6vw, 4rem);
-  height: clamp(2.6rem, 3.6vw, 4rem);
+  margin-bottom: 0;
+  width: clamp(1.7rem, calc(var(--card-width) * .16), 4rem);
+  height: clamp(1.7rem, calc(var(--card-width) * .16), 4rem);
   opacity: var(--card-copy-opacity);
   transform: translateY(var(--card-copy-y));
   color: rgba(226, 248, 255, 0.82);
@@ -403,30 +405,33 @@
 .copy {
   position: relative;
   z-index: 4;
-  flex: 0 0 auto;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(.4rem, calc(var(--card-width) * .045), 1rem);
   inset: auto;
-  margin-top: auto;
+  margin-top: 0;
   opacity: var(--card-copy-opacity);
   transform: translateY(var(--card-copy-y));
   will-change: auto;
 }
 
 .copy h3 {
-  max-width: 15ch;
+  max-width: 100%;
   margin: 0;
   color: #effcff;
-  font-size: clamp(1.55rem, 2.05vw, 2.65rem);
+  font-size: clamp(1.05rem, calc(var(--card-width) * .105), 2.65rem);
   font-weight: 520;
-  line-height: 0.98;
+  line-height: 1.06;
   letter-spacing: -0.045em;
 }
 
 .copy p {
   max-width: 30ch;
-  margin: clamp(0.8rem, 2.4vh, 1.8rem) 0 0;
-  color: rgba(211, 237, 247, 0.7);
-  font-size: clamp(0.82rem, 0.92vw, 1.02rem);
-  line-height: 1.45;
+  margin: auto 0 0;
+  color: rgba(211, 237, 247, 0.76);
+  font-size: clamp(.72rem, calc(var(--card-width) * .058), 1.02rem);
+  line-height: 1.42;
 }
 
 .card:nth-child(1) .copy h3,
@@ -437,12 +442,12 @@
   color: rgba(7, 21, 29, 0.65);
 }
 
-@media (max-width: 1180px) {
-  .copy h3 {
-    font-size: clamp(1.5rem, 2.5vw, 2.6rem);
-  }
-  .copy p {
-    margin-top: 1rem;
+@media (min-width: 821px) and (max-height: 760px) {
+  .section {
+    --journey-pad-top: clamp(5.75rem, 12vh, 6.25rem);
+    --journey-pad-bottom: clamp(1.5rem, 3vh, 2rem);
+    --journey-heading-size: clamp(2rem, 3.5vw, 3.7rem);
+    --journey-heading-gap: clamp(.9rem, 2.2vh, 1.5rem);
   }
 }
 
@@ -519,6 +524,17 @@
     min-height: 25rem;
     transform: none;
     border-radius: 20px;
+    padding: 1.5rem;
+    gap: 1.25rem;
+  }
+
+  .icon {
+    width: 3rem;
+    height: 3rem;
+  }
+
+  .copy {
+    gap: 1rem;
   }
 
   .icon,
