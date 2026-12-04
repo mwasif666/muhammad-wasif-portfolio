@@ -22,7 +22,7 @@ export const PORTRAIT_ID =
 /** Delivery URL — what every `<img src>` and CSS `url()` here uses. */
 export function cldUrl(id) {
   const publicId = id.split("/").map(encodeURIComponent).join("/");
-  return `https://res.cloudinary.com/${CLOUD_NAME}/image/upload/f_auto,q_auto/${FOLDER}/${publicId}`;
+  return `/media/cloud/${CLOUD_NAME}/image/upload/f_auto,q_auto/${FOLDER}/${publicId}`;
 }
 
 /**
@@ -35,7 +35,7 @@ export function cldUrl(id) {
  * `q_auto` to save anyway.
  */
 export function cldVector(id) {
-  return `https://res.cloudinary.com/${CLOUD_NAME}/image/upload/${FOLDER}/${id}.svg`;
+  return `/media/cloud/${CLOUD_NAME}/image/upload/${FOLDER}/${id}.svg`;
 }
 
 /*
@@ -53,7 +53,7 @@ export const BRAND_MONOGRAM = cldVector("brand/logo-svg/wm-monogram-white");
  * document. Left unversioned so re-uploading over the same public id is all it
  * takes to publish a new résumé.
  */
-export const RESUME_URL = `https://res.cloudinary.com/${CLOUD_NAME}/image/upload/Muhammad_Wasif_Resume_2.pdf`;
+export const RESUME_URL = `/media/cloud/${CLOUD_NAME}/image/upload/Muhammad_Wasif_Resume_2.pdf`;
 
 /**
  * Video renditions for a `<video>` element, VP9 first.
@@ -73,7 +73,7 @@ export const RESUME_URL = `https://res.cloudinary.com/${CLOUD_NAME}/image/upload
  * those rather than re-uploading them.
  */
 export function cldVideoSources(id, { width = 1000, folder = FOLDER } = {}) {
-  const base = `https://res.cloudinary.com/${CLOUD_NAME}/video/upload`;
+  const base = `/media/cloud/${CLOUD_NAME}/video/upload`;
   const publicId = folder ? `${folder}/${id}` : id;
 
   return [
@@ -91,7 +91,7 @@ export function cldVideoSources(id, { width = 1000, folder = FOLDER } = {}) {
  * never renders wider than a card.
  */
 export function cldRootUrl(id, { width = 1000, version } = {}) {
-  const base = `https://res.cloudinary.com/${CLOUD_NAME}/image/upload`;
+  const base = `/media/cloud/${CLOUD_NAME}/image/upload`;
 
   return `${base}/f_auto,q_auto,w_${width}/${version ? `${version}/` : ""}${id}`;
 }
@@ -103,11 +103,13 @@ export function cldRootUrl(id, { width = 1000, version } = {}) {
  * Normalize only thumbnail delivery; never change original asset IDs.
  */
 export function portfolioThumbnail(url, width = 960) {
-  if (!url || !/^https:\/\/res\.cloudinary\.com\/[^/]+\/image\/upload\//.test(url)) {
+  if (!url) return url;
+  url = url.replace(/^https:\/\/res\.cloudinary\.com\//, "/media/cloud/");
+  if (!/^\/media\/cloud\/[^/]+\/image\/upload\//.test(url)) {
     return url;
   }
   return url.replace(
-    /^(https:\/\/res\.cloudinary\.com\/[^/]+\/image\/upload\/)([^/]+\/)?/,
+    /^(\/media\/cloud\/[^/]+\/image\/upload\/)([^/]+\/)?/,
     (_match, base, possibleTransform = "") => {
       const hasTransform = /^(?:f_|q_|w_|c_|g_)/.test(possibleTransform);
       const transform = hasTransform ? possibleTransform.replace(/\/$/, "") : "";
