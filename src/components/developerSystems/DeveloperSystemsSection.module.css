@@ -126,22 +126,31 @@
 .industryWrapper {
   position: relative;
   z-index: 3;
+  isolation: isolate;
   width: min(100%, 633px);
   margin: 0 auto;
 }
 
 .apiMarquee {
   position: relative;
-  height: 590px;
+  z-index: 2;
+  aspect-ratio: 633 / 590;
   overflow: hidden;
   margin-bottom: 0;
 }
 
 .apiMarqueeInner {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  /* Rotate about the scanner's center so every strip reaches its exit. */
+  width: 93.207%;
   display: flex;
   flex-direction: column;
   gap: 15px;
-  transform: rotate(-90deg);
+  transform: translate(-50%, -50%) rotate(-90deg);
+  /* The downward-moving strips dissolve into the curved network paths. */
+  mask-image: linear-gradient(to right, transparent 0%, #000 23%, #000 94%, transparent 100%);
 }
 
 .apiRow {
@@ -229,19 +238,21 @@
 .gradientShape,
 .gradientShapeTwo {
   position: absolute;
+  left: 14.535%;
+  width: 70.93%;
+  mix-blend-mode: lighten;
   pointer-events: none;
 }
 
 .gradientShape {
   z-index: 1;
   top: 0;
-  left: 14.5%;
+  mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
 }
 
 .gradientShapeTwo {
   z-index: 2;
-  top: 119px;
-  left: 14.5%;
+  top: 20.17%;
   animation: updown 2s linear infinite;
   animation-play-state: paused;
 }
@@ -259,33 +270,39 @@
 
 .logoStage {
   position: relative;
-  z-index: 2;
   display: flex;
   width: 100%;
-  height: 517px;
+  aspect-ratio: 633 / 517;
+  margin: -13% auto 0;
   align-items: flex-start;
   justify-content: center;
 }
 
-.logoStage img {
+.industryLogo {
+  position: relative;
+  z-index: 3;
   display: block;
-  width: min(100%, 613px);
+  width: 96.84%;
   max-width: none;
   height: auto;
+  /* Preserve the original logo glow without its rectangular dark matte. */
+  mix-blend-mode: lighten;
   pointer-events: none;
   user-select: none;
 }
 
 .networkShape {
   position: absolute;
-  z-index: 1;
+  z-index: 0;
   left: 50%;
-  bottom: -13px;
+  top: 50%;
   display: block;
-  width: 649px;
+  width: 102.53%;
   max-width: none;
   height: auto;
-  transform: translateX(-50%);
+  /* The artwork's central opening stays aligned with the logo at all sizes. */
+  transform: translate(-50%, -67.5%);
+  mix-blend-mode: lighten;
   pointer-events: none;
   user-select: none;
 }
@@ -493,9 +510,6 @@
 
   .industryWrapper { width: min(100%, 633px); }
 
-  .gradientShape,
-  .gradientShapeTwo { left: 17.5%; }
-
   .gradientLines span:nth-child(1) { top: 20%; left: 5%; }
   .gradientLines span:nth-child(2) { top: 35%; left: 14%; }
   .gradientLines span:nth-child(3) { top: 20%; right: 5%; }
@@ -523,30 +537,13 @@
 
   .subTitle { font-size: 13px; }
 
-  .apiMarquee { height: 420px; }
-
-  .gradientShape {
-    left: 15px;
-    right: 15px;
-  }
-
-  .gradientShapeTwo {
-    left: 0;
-    right: 0;
-  }
-
-  .logoStage {
-    width: 90%;
-    height: auto;
-    aspect-ratio: 613 / 517;
-    margin: 0 auto;
-  }
-
-  .networkShape {
-    left: 20px;
-    bottom: 18px;
-    width: 90%;
-    transform: none;
+  .apiMarqueeInner { gap: clamp(7px, 2.2vw, 15px); }
+  .apiRow { height: clamp(25px, 7vw, 34px); }
+  .apiItem p { font-size: clamp(10px, 3vw, 13px); }
+  .apiItem span {
+    font-size: 10px;
+    padding-inline: 6px;
+    line-height: 19px;
   }
 
   .gradientLines span { display: none; }
@@ -573,15 +570,6 @@
   }
 
   .capabilityCard h3 { font-size: 18px; }
-}
-
-@media only screen and (min-width: 576px) and (max-width: 767px) {
-  .apiMarquee { height: 590px; }
-
-  .gradientShape,
-  .gradientShapeTwo { left: 32px; }
-
-  .logoStage { width: 90%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
