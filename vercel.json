@@ -4,6 +4,10 @@
   "trailingSlash": false,
   "rewrites": [
     {
+      "source": "/muhammad-wasif-senior-full-stack-developer-karachi-mobile.webp",
+      "destination": "https://res.cloudinary.com/agymx2xx/image/upload/f_webp,q_auto,w_640/v1796402774/muhammad-wasif-senior-full-stack-developer-karachi.png"
+    },
+    {
       "source": "/muhammad-wasif-senior-full-stack-developer-karachi.jpg",
       "destination": "https://res.cloudinary.com/agymx2xx/image/upload/f_auto,q_auto,w_960/v1796402774/muhammad-wasif-senior-full-stack-developer-karachi.png"
     },
@@ -29,6 +33,15 @@
     }
   ],
   "headers": [
+    {
+      "source": "/muhammad-wasif-senior-full-stack-developer-karachi-mobile.webp",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, s-maxage=31536000, stale-while-revalidate=604800"
+        }
+      ]
+    },
     {
       "source": "/muhammad-wasif-senior-full-stack-developer-karachi.jpg",
       "headers": [
