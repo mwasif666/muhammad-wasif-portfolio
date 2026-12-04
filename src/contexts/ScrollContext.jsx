@@ -125,7 +125,7 @@ export function ScrollProvider({ children }) {
         },
         scrollCallback: () => {
           markScrolling();
-          if (useGsapTicker) ScrollTrigger.update();
+          window.ScrollTrigger?.update();
         },
         initCustomTicker: useGsapTicker ? (render) => gsap.ticker.add(render) : undefined,
         destroyCustomTicker: useGsapTicker ? (render) => gsap.ticker.remove(render) : undefined,
@@ -138,21 +138,29 @@ export function ScrollProvider({ children }) {
 
       locoRef.current = loco;
       if (!enabledRef.current) loco.stop();
-      loco.scrollTo(0, { immediate: true });
-      if (useGsapTicker) ScrollTrigger.refresh();
+      loco.scrollTo(window.scrollY, { immediate: true });
+      window.ScrollTrigger?.refresh();
     }
 
-    setupLocomotive().catch((error) => {
-      // Smooth scrolling is an enhancement. Keep the site fully usable with
-      // native scrolling if its async chunk ever fails to load.
-      console.warn('Locomotive Scroll failed to initialize:', error);
-    });
+    let started = false;
+    const startSmoothScroll = () => {
+      if (started || disposed || reducedMotion.matches) return;
+      started = true;
+      setupLocomotive().catch((error) => console.warn("Smooth scroll unavailable:", error));
+    };
+    // Native scrolling works immediately. Load the enhancement only on scroll intent.
+    window.addEventListener("wheel", startSmoothScroll, { passive: true, once: true });
+    window.addEventListener("touchstart", startSmoothScroll, { passive: true, once: true });
+    window.addEventListener("scroll", markScrolling, { passive: true });
 
     return () => {
       disposed = true;
       window.clearTimeout(scrollIdleTimer);
       delete root.dataset.scrollActive;
       window.removeEventListener('pageshow', resetOnPageShow);
+      window.removeEventListener("wheel", startSmoothScroll);
+      window.removeEventListener("touchstart", startSmoothScroll);
+      window.removeEventListener("scroll", markScrolling);
       document.removeEventListener('visibilitychange', handleVisibility);
       videoObserver?.disconnect();
       managedVideos.forEach((video) => video.pause());
