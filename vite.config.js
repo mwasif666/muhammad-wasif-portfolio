@@ -14,14 +14,14 @@ const CLOUDINARY = 'https://res.cloudinary.com';
 const UPLOAD = '/agymx2xx/image/upload';
 const PORTRAIT = 'wasif-portfolio/muhammad-wasif-wasif-majeed-senior-full-stack-developer-karachi';
 
-const proxyTo = (transform) => ({
+const proxyTo = (transform, portrait = PORTRAIT) => ({
   target: CLOUDINARY,
   changeOrigin: true,
-  rewrite: () => `${UPLOAD}/${transform}/${PORTRAIT}`,
+  rewrite: () => `${UPLOAD}/${transform}/${portrait}`,
 });
 
 const seoImages = {
-  '/muhammad-wasif-senior-full-stack-developer-karachi.jpg': proxyTo('f_auto,q_auto'),
+  '/muhammad-wasif-senior-full-stack-developer-karachi.jpg': proxyTo('f_auto,q_auto', 'v1796402774/muhammad-wasif-senior-full-stack-developer-karachi.png'),
   '/muhammad-wasif-full-stack-developer-og.jpg': proxyTo('f_jpg,q_auto,c_fill,w_1200,h_630,g_auto'),
 };
 
