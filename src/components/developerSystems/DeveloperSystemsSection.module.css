@@ -127,6 +127,7 @@
   position: relative;
   z-index: 3;
   isolation: isolate;
+  container-type: inline-size;
   width: min(100%, 633px);
   margin: 0 auto;
 }
@@ -135,8 +136,22 @@
   position: relative;
   z-index: 2;
   aspect-ratio: 633 / 590;
-  overflow: hidden;
+  overflow: visible;
   margin-bottom: 0;
+}
+
+.apiFlow {
+  position: absolute;
+  inset: 0 0 -13.2%;
+  z-index: 0;
+  overflow: hidden;
+  /* Follow the inner network rails, not a horizontal fade line. */
+  -webkit-mask-image: url("../../assets/developer-systems/scanner-flow-mask.svg");
+  mask-image: url("../../assets/developer-systems/scanner-flow-mask.svg");
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
 }
 
 .apiMarqueeInner {
@@ -144,13 +159,11 @@
   top: 50%;
   left: 50%;
   /* Rotate about the scanner's center so every strip reaches its exit. */
-  width: 93.207%;
+  width: 106%;
   display: flex;
   flex-direction: column;
   gap: 15px;
   transform: translate(-50%, -50%) rotate(-90deg);
-  /* The downward-moving strips dissolve into the curved network paths. */
-  mask-image: linear-gradient(to right, transparent 0%, #000 23%, #000 94%, transparent 100%);
 }
 
 .apiRow {
@@ -537,14 +550,16 @@
 
   .subTitle { font-size: 13px; }
 
-  .apiMarqueeInner { gap: clamp(7px, 2.2vw, 15px); }
-  .apiRow { height: clamp(25px, 7vw, 34px); }
-  .apiItem p { font-size: clamp(10px, 3vw, 13px); }
+  .apiMarqueeInner { gap: 2.37cqw; }
+  .apiRow { height: 5.371cqw; }
+  .apiItem { padding: 1px 6px; }
+  .apiItem p { font-size: clamp(8px, 2.7cqw, 13px); }
   .apiItem span {
-    font-size: 10px;
-    padding-inline: 6px;
-    line-height: 19px;
+    font-size: clamp(7px, 2.2cqw, 10px);
+    padding-inline: 5px;
+    line-height: clamp(10px, 3.9cqw, 19px);
   }
+  .apiNumber { margin-right: 7px; }
 
   .gradientLines span { display: none; }
 
