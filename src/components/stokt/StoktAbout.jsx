@@ -9,6 +9,7 @@ import logoStyles from "./ToolLogos.module.css";
 import bioStyles from "./DeveloperBio.module.css";
 
 const PORTRAIT = cldUrl(PORTRAIT_ID);
+const AVATAR = PORTRAIT.replace("/f_auto,q_auto/", "/f_auto,q_auto,w_120/");
 
 const stats = [
   { value: "4+", label: "Years of experience" },
@@ -205,7 +206,7 @@ export default function StoktAbout() {
 
             <div className={bioStyles.editorialAuthor}>
               <span className={bioStyles.editorialAvatar}>
-                <img src={PORTRAIT} alt="" aria-hidden="true" loading="lazy" decoding="async" width="48" height="48" />
+                <img src={AVATAR} alt="" aria-hidden="true" loading="lazy" decoding="async" width="48" height="48" />
               </span>
               <span className={bioStyles.editorialAuthorCopy}>
                 <strong>Muhammad Wasif</strong>
