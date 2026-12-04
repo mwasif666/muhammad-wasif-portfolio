@@ -73,7 +73,7 @@ function CapabilityCard({ item, duplicate = false }) {
   return (
     <article className={styles.capabilityCard} aria-hidden={duplicate ? "true" : undefined}>
       <div className={styles.capabilityIcon}>
-        <img src={item.icon} alt="" loading="lazy" decoding="async" />
+        <img src={item.icon} alt="" width="64" height="64" loading="lazy" decoding="async" />
       </div>
       <h3 style={{ fontFamily: "inherit" }}>{item.title}</h3>
     </article>
@@ -131,16 +131,16 @@ export default function DeveloperSystemsSection() {
               </div>
 
               <div className={styles.gradientShape} aria-hidden="true">
-                <img src={gradient1} alt="" />
+                <img src={gradient1} alt="" loading="lazy" decoding="async" />
               </div>
               <div className={styles.gradientShapeTwo} aria-hidden="true">
-                <img src={gradient2} alt="" />
+                <img src={gradient2} alt="" loading="lazy" decoding="async" />
               </div>
             </div>
 
             <div className={styles.logoStage} aria-hidden="true">
-              <img className={styles.networkShape} src={networkShape} alt="" />
-              <img className={styles.industryLogo} src={industryLogo} alt="" />
+              <img className={styles.networkShape} src={networkShape} alt="" loading="lazy" decoding="async" />
+              <img className={styles.industryLogo} src={industryLogo} alt="" loading="lazy" decoding="async" />
             </div>
           </div>
         </div>
