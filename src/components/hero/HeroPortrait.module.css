@@ -80,3 +80,9 @@
 
   .rim { opacity: .5; }
 }
+
+.picture { display: contents; }
+@media (max-width: 520px) {
+  /* The gradients already feather to transparent; avoid large blur surfaces. */
+  .glow, .rim { filter: none; }
+}
