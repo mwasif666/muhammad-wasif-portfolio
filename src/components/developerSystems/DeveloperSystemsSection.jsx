@@ -134,16 +134,16 @@ export default function DeveloperSystemsSection() {
               </div>
 
               <div className={styles.gradientShape} aria-hidden="true">
-                <img src={artReady ? gradient1 : undefined} alt="" loading="lazy" decoding="async" />
+                {artReady && <img src={gradient1} alt="" loading="lazy" decoding="async" />}
               </div>
               <div className={styles.gradientShapeTwo} aria-hidden="true">
-                <img src={artReady ? gradient2 : undefined} alt="" loading="lazy" decoding="async" />
+                {artReady && <img src={gradient2} alt="" loading="lazy" decoding="async" />}
               </div>
             </div>
 
             <div className={styles.logoStage} aria-hidden="true">
-              <img className={styles.networkShape} src={artReady ? networkShape : undefined} alt="" loading="lazy" decoding="async" />
-              <img className={styles.industryLogo} src={artReady ? industryLogo : undefined} alt="" loading="lazy" decoding="async" />
+              {artReady && <img className={styles.networkShape} src={networkShape} alt="" loading="lazy" decoding="async" />}
+              {artReady && <img className={styles.industryLogo} src={industryLogo} alt="" loading="lazy" decoding="async" />}
             </div>
           </div>
         </div>
