@@ -199,7 +199,7 @@ function ProjectVideo({ project }) {
         video.preload = "metadata";
         video.load();
       },
-      { rootMargin: "1400px 0px", threshold: 0 },
+      { rootMargin: "280px 0px", threshold: 0 },
     );
 
     applyRate();
