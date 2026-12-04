@@ -1,5 +1,3 @@
-import { Cloudinary } from "@cloudinary/url-gen";
-
 /*
  * Delivery-side Cloudinary setup.
  *
@@ -13,19 +11,6 @@ import { Cloudinary } from "@cloudinary/url-gen";
 const CLOUD_NAME = import.meta.env.VITE_CLOUDINARY_CLOUD_NAME || "agymx2xx";
 const FOLDER = "wasif-portfolio";
 
-export const cld = new Cloudinary({ cloud: { cloudName: CLOUD_NAME } });
-
-/**
- * A CloudinaryImage, for `<AdvancedImage cldImg={...} />` and for chaining
- * further transforms (resize, crop) at the call site.
- */
-export function cldImage(id) {
-  // f_auto picks AVIF/WebP per the browser's Accept header, q_auto picks the
-  // compression level per image. Together they are what takes this project's
-  // artwork from ~9 MB down to well under 1 MB.
-  return cld.image(`${FOLDER}/${id}`).format("auto").quality("auto");
-}
-
 /*
  * The portrait's public id, shared rather than repeated at each call site.
  * It is SEO copy instead of a short slug, and renaming it in some files but not
@@ -36,7 +21,8 @@ export const PORTRAIT_ID =
 
 /** Delivery URL — what every `<img src>` and CSS `url()` here uses. */
 export function cldUrl(id) {
-  return cldImage(id).toURL();
+  const publicId = id.split("/").map(encodeURIComponent).join("/");
+  return `https://res.cloudinary.com/${CLOUD_NAME}/image/upload/f_auto,q_auto/${FOLDER}/${publicId}`;
 }
 
 /**
