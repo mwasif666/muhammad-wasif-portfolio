@@ -75,7 +75,7 @@ export default function useServicesTimeline({
     if (typeof IntersectionObserver === "undefined") { start(); return () => { cancelled = true; }; }
     const observer = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) { observer.disconnect(); start(); }
-    }, { rootMargin: "1100px 0px", threshold: 0 });
+    }, { rootMargin: "450px 0px", threshold: 0 });
     observer.observe(section);
     return () => { cancelled = true; observer.disconnect(); };
   }, [sectionRef, mediaVersion]);
