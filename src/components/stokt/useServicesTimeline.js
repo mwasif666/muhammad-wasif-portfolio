@@ -1,5 +1,24 @@
 import { useEffect, useState } from "react";
 
+let motionPromise;
+function loadServiceMotion() {
+  if (window.gsap && window.ScrollTrigger) return Promise.resolve();
+  const load = (src) => new Promise((resolve, reject) => {
+    const script = document.createElement("script");
+    script.src = src;
+    script.async = true;
+    script.onload = resolve;
+    script.onerror = reject;
+    document.head.appendChild(script);
+  });
+  if (!motionPromise) {
+    motionPromise = (window.gsap ? Promise.resolve() : load("https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"))
+      .then(() => window.ScrollTrigger ? undefined : load("https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"))
+      .then(() => { if (!window.gsap || !window.ScrollTrigger) throw new Error("Motion runtime unavailable"); window.gsap.registerPlugin(window.ScrollTrigger); });
+  }
+  return motionPromise;
+}
+
 const DIM = "rgba(244, 240, 236, 0.16)";
 const LIT = "rgba(250, 248, 245, 1)";
 
@@ -46,6 +65,20 @@ export default function useServicesTimeline({
   trackRef,
 }) {
   const [mediaVersion, setMediaVersion] = useState(0);
+  const [motionStatus, setMotionStatus] = useState("waiting");
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section || window.matchMedia("(max-width: 860px), (prefers-reduced-motion: reduce)").matches) return;
+    let cancelled = false;
+    const start = () => { loadServiceMotion().then(() => { if (!cancelled) setMotionStatus("ready"); }, () => { if (!cancelled) setMotionStatus("failed"); }); };
+    if (typeof IntersectionObserver === "undefined") { start(); return () => { cancelled = true; }; }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) { observer.disconnect(); start(); }
+    }, { rootMargin: "1100px 0px", threshold: 0 });
+    observer.observe(section);
+    return () => { cancelled = true; observer.disconnect(); };
+  }, [sectionRef, mediaVersion]);
 
   // The animation uses a different layout below 860px. Rebuild it when
   // crossing that breakpoint; otherwise resizing leaves the desktop GSAP
@@ -77,7 +110,7 @@ export default function useServicesTimeline({
     const narrow = window.matchMedia("(max-width: 860px)");
 
     // Without GSAP, or where the animation would hurt, show the finished state.
-    if (!gsap || !ScrollTrigger || reducedMotion.matches || narrow.matches) {
+    if (motionStatus === "failed" || reducedMotion.matches || narrow.matches) {
       section.dataset.static = "true";
       return undefined;
     }
@@ -144,6 +177,10 @@ export default function useServicesTimeline({
     let cardTweens = [];
 
     sizeSection();
+    if (!gsap || !ScrollTrigger) {
+      window.addEventListener("resize", sizeSection);
+      return () => { window.removeEventListener("resize", sizeSection); section.style.removeProperty("height"); };
+    }
 
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({
@@ -225,5 +262,5 @@ export default function useServicesTimeline({
       ctx.revert();
       section.style.removeProperty("height");
     };
-  }, [heroRef, quoteRef, railRef, sectionRef, trackRef, wordsRef, mediaVersion]);
+  }, [heroRef, quoteRef, railRef, sectionRef, trackRef, wordsRef, mediaVersion, motionStatus]);
 }
