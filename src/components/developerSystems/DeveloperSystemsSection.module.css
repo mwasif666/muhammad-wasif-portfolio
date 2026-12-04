@@ -145,13 +145,36 @@
   inset: 0 0 -13.2%;
   z-index: 0;
   overflow: hidden;
-  /* Follow the inner network rails, not a horizontal fade line. */
-  -webkit-mask-image: url("../../assets/developer-systems/scanner-flow-mask.svg");
-  mask-image: url("../../assets/developer-systems/scanner-flow-mask.svg");
-  -webkit-mask-size: 100% 100%;
-  mask-size: 100% 100%;
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
+  /* Match the same SVG curve in normalized coordinates, without a filtered
+     raster mask over animated layers. Fractional zoom can leave gaps when
+     those layers are rasterized on separate compositor tiles. */
+  isolation: isolate;
+  clip-path: polygon(
+    25.434% 0.000%, 74.566% 0.000%, 74.566% 62.166%, 74.449% 64.717%,
+    74.109% 67.033%, 73.558% 69.121%, 72.810% 70.986%, 71.878% 72.634%,
+    70.774% 74.073%, 69.512% 75.307%, 68.106% 76.344%, 66.568% 77.188%,
+    64.911% 77.848%, 63.149% 78.328%, 61.295% 78.635%, 59.420% 78.752%,
+    57.807% 79.029%, 56.440% 79.463%, 55.298% 80.053%, 54.362% 80.797%,
+    53.614% 81.695%, 53.033% 82.744%, 52.601% 83.943%, 52.298% 85.291%,
+    52.106% 86.785%, 52.004% 88.424%, 51.975% 90.208%, 51.501% 100.000%,
+    48.499% 100.000%, 48.025% 90.208%, 47.996% 88.424%, 47.894% 86.785%,
+    47.702% 85.291%, 47.399% 83.943%, 46.967% 82.744%, 46.386% 81.695%,
+    45.638% 80.797%, 44.702% 80.053%, 43.560% 79.463%, 42.193% 79.029%,
+    40.580% 78.752%, 38.705% 78.635%, 36.851% 78.328%, 35.089% 77.848%,
+    33.432% 77.188%, 31.894% 76.344%, 30.488% 75.307%, 29.226% 74.073%,
+    28.122% 72.634%, 27.190% 70.986%, 26.442% 69.121%, 25.891% 67.033%,
+    25.551% 64.717%, 25.434% 62.166%
+  );
+}
+
+.apiFlow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  /* Preserve the soft entrance and exit without a filtered image mask. */
+  background: linear-gradient(to bottom, #00020f 0%, transparent 7%, transparent 92%, #00020f 100%);
 }
 
 .apiMarqueeInner {
@@ -178,7 +201,8 @@
   display: flex;
   width: max-content;
   align-items: center;
-  will-change: transform;
+  /* Let the browser manage animation promotion instead of forcing tiles. */
+  will-change: auto;
   animation: apiTicker var(--row-speed) linear infinite;
   animation-play-state: paused;
 }
