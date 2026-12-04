@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import styles from "./DeveloperSystemsSection.module.css";
 import glowStyles from "./DeveloperSystemsGlow.module.css";
 import { cldUrl } from "../../lib/cloudinary";
@@ -82,14 +82,17 @@ function CapabilityCard({ item, duplicate = false }) {
 
 export default function DeveloperSystemsSection() {
   const sectionRef = useRef(null);
+  const [artReady, setArtReady] = useState(false);
 
   useEffect(() => {
     const node = sectionRef.current;
     if (!node) return undefined;
+    if (typeof IntersectionObserver === "undefined") { node.dataset.active = "true"; setArtReady(true); return; }
 
     const observer = new IntersectionObserver(
       ([entry]) => {
         node.dataset.active = entry.isIntersecting ? "true" : "false";
+        if (entry.isIntersecting) setArtReady(true);
       },
       { rootMargin: "20% 0px 20% 0px", threshold: 0.02 },
     );
@@ -124,23 +127,23 @@ export default function DeveloperSystemsSection() {
             <div className={styles.apiMarquee} aria-label="Full stack development technologies and capabilities">
               <div className={styles.apiFlow}>
                 <div className={styles.apiMarqueeInner}>
-                  {ROW_SPEEDS.map((speed, index) => (
+                  {artReady && ROW_SPEEDS.map((speed, index) => (
                     <ApiMarqueeRow key={`${speed}-${index}`} speed={speed} index={index} />
                   ))}
                 </div>
               </div>
 
               <div className={styles.gradientShape} aria-hidden="true">
-                <img src={gradient1} alt="" loading="lazy" decoding="async" />
+                <img src={artReady ? gradient1 : undefined} alt="" loading="lazy" decoding="async" />
               </div>
               <div className={styles.gradientShapeTwo} aria-hidden="true">
-                <img src={gradient2} alt="" loading="lazy" decoding="async" />
+                <img src={artReady ? gradient2 : undefined} alt="" loading="lazy" decoding="async" />
               </div>
             </div>
 
             <div className={styles.logoStage} aria-hidden="true">
-              <img className={styles.networkShape} src={networkShape} alt="" loading="lazy" decoding="async" />
-              <img className={styles.industryLogo} src={industryLogo} alt="" loading="lazy" decoding="async" />
+              <img className={styles.networkShape} src={artReady ? networkShape : undefined} alt="" loading="lazy" decoding="async" />
+              <img className={styles.industryLogo} src={artReady ? industryLogo : undefined} alt="" loading="lazy" decoding="async" />
             </div>
           </div>
         </div>
