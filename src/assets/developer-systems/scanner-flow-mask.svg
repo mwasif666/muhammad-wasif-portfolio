@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 633 674" preserveAspectRatio="none">
+  <defs>
+    <filter id="b" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="5"/></filter>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="white" stop-opacity="0"/><stop offset=".07" stop-color="white"/><stop offset=".92" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
+  </defs>
+  <path fill="url(#g)" filter="url(#b)" d="M 161 0 H 472 V 419 C 472 491 436 524 388 530 C 337 531 329 558 329 608 L 326 674 H 307 L 304 608 C 304 558 296 531 245 530 C 197 524 161 491 161 419 Z"/>
+</svg>
