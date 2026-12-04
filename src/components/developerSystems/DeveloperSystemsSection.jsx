@@ -137,12 +137,11 @@ export default function DeveloperSystemsSection() {
             </div>
 
             <div className={styles.logoStage} aria-hidden="true">
-              <img src={industryLogo} alt="" />
+              <img className={styles.networkShape} src={networkShape} alt="" />
+              <img className={styles.industryLogo} src={industryLogo} alt="" />
             </div>
           </div>
         </div>
-
-        <img className={styles.networkShape} src={networkShape} alt="" aria-hidden="true" />
 
         <div className={styles.gradientLines} aria-hidden="true">
           <span />
