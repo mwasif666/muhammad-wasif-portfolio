@@ -17,9 +17,9 @@ function labelFor({ date, count, future }) {
   return `${date}: ${count} ${count === 1 ? "contribution" : "contributions"}`;
 }
 
-export default function GitHubActivity({ username }) {
+export default function GitHubActivity({ username, enabled = true }) {
   const { weeks, windowTotal, yearTotal, year, profile, checkedAt, loading, stale, error } =
-    useGitHubActivity(username);
+    useGitHubActivity(username, enabled);
   const checkedTime = checkedAt
     ? new Date(checkedAt).toLocaleTimeString(undefined, {
         hour: "numeric",
