@@ -15,16 +15,9 @@ export const NAV = [
 ];
 
 export default function Header({ ready, onMenu, onContact }) {
-  const [shown, setShown] = useState(false);
   const [activeTarget, setActiveTarget] = useState("home");
   const compact = useHeaderMorph(72);
   const { scrollToId } = useScroll();
-
-  useEffect(() => {
-    if (!ready) return undefined;
-    const timer = window.setTimeout(() => setShown(true), 120);
-    return () => window.clearTimeout(timer);
-  }, [ready]);
 
   useEffect(() => {
     const sections = NAV.map((item) => document.getElementById(item.target)).filter(Boolean);
@@ -85,7 +78,7 @@ export default function Header({ ready, onMenu, onContact }) {
   return (
     <header
       id="header"
-      className={clsx(styles.header, shown && styles.visible, compact && styles.compact)}
+      className={clsx(styles.header, ready && styles.visible, compact && styles.compact)}
     >
       <div className={styles.shell}>
         <button
