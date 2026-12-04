@@ -241,6 +241,17 @@ function ProjectVideo({ project }) {
 }
 
 function LiveProjectPreview({ project }) {
+  const ref = useRef(null);
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    if (!ref.current || typeof IntersectionObserver === "undefined") { setReady(true); return; }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) { observer.disconnect(); setReady(true); }
+    }, { rootMargin: "240px 0px", threshold: 0 });
+    observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, []);
+  if (!ready) return <span ref={ref} className={styles.previewPlaceholder} aria-hidden="true" />;
   if (project.video) {
     return <ProjectVideo project={project} />;
   }
