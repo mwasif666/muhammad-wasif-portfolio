@@ -85,3 +85,9 @@
 @media (prefers-reduced-motion: reduce) {
   .grid { animation: none; }
 }
+
+/* Keep the identical blue grid composition on phones, without a large animated texture. */
+@media (max-width: 520px) {
+  .grid { animation: none; will-change: auto; transform: none; backface-visibility: visible; }
+  .grain { mix-blend-mode: normal; }
+}
