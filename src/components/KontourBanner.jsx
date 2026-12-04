@@ -1,6 +1,4 @@
-import { useRef } from "react";
 import clsx from "clsx";
-import { useInView } from "../hooks/useInView";
 import NoiseDarkBlueGradientWithSquares from "./ui/noise-dark-blue-gradient-with-squares";
 import HeroIntro from "./hero/HeroIntro";
 import HeroPortrait from "./hero/HeroPortrait";
@@ -13,15 +11,12 @@ export default function KontourBanner({
   id = "home",
   theme = "orange",
 }) {
-  const ref = useRef(null);
-  const inView = useInView(ref, { threshold: 0.12 });
   const isBlue = theme === "blue";
 
   return (
     <section
-      ref={ref}
       id={id}
-      data-visible={inView ? "true" : undefined}
+      data-visible="true"
       className={clsx(
         "kontour portfolio-banner group relative overflow-hidden",
         `portfolio-banner--${theme}`,
