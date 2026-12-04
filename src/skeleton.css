@@ -40,7 +40,8 @@
   );
   background-repeat: no-repeat;
   background-size: 260% 100%;
-  animation: skeletonSweep var(--skeleton-speed) linear infinite;
+  /* Static tint avoids repainting a gradient on every frame. */
+  animation: none;
 }
 
 /* ---- Generic block, for text/box placeholders ---- */
@@ -56,7 +57,8 @@
   );
   background-repeat: no-repeat;
   background-size: 260% 100%;
-  animation: skeletonSweep var(--skeleton-speed) linear infinite;
+  /* Static tint avoids repainting a gradient on every frame. */
+  animation: none;
 }
 
 .skeleton--text {
@@ -87,7 +89,8 @@ video.skeleton-media:not(.is-loaded) {
   );
   background-repeat: no-repeat;
   background-size: 260% 100%;
-  animation: skeletonSweep var(--skeleton-speed) linear infinite;
+  /* Static tint avoids repainting a gradient on every frame. */
+  animation: none;
 }
 
 /*
@@ -104,7 +107,7 @@ img.skeleton-media.is-loaded,
 video.skeleton-media.is-loaded {
   background-image: none;
   background-color: transparent;
-  animation: skeletonSettle 420ms ease both;
+  animation: none;
 }
 
 @keyframes skeletonSettle {
