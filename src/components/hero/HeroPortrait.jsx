@@ -13,8 +13,9 @@ import { heroReveal } from "./heroMotion";
  * 404s and the hero renders alt text where the portrait should be, so fall
  * back to the Cloudinary URL rather than showing nothing.
  */
-const PORTRAIT = "/muhammad-wasif-senior-full-stack-developer-karachi.jpg";
-const PORTRAIT_FALLBACK = cldUrl(PORTRAIT_ID);
+const PORTRAIT = "/muhammad-wasif-senior-full-stack-developer-karachi.jpg?v=1796402774";
+const PORTRAIT_FALLBACK = "https://res.cloudinary.com/agymx2xx/image/upload/f_auto,q_auto/v1796402774/muhammad-wasif-senior-full-stack-developer-karachi.png";
+const PREVIOUS_PORTRAIT = cldUrl(PORTRAIT_ID);
 
 export default function HeroPortrait() {
   const [src, setSrc] = useState(PORTRAIT);
@@ -32,7 +33,7 @@ export default function HeroPortrait() {
         className={clsx(bannerStyles.portraitImg, styles.image)}
         // Setting the same URL twice is a no-op re-render, so a failing
         // fallback cannot loop.
-        onError={() => setSrc(PORTRAIT_FALLBACK)}
+        onError={() => setSrc((current) => current === PORTRAIT ? PORTRAIT_FALLBACK : PREVIOUS_PORTRAIT)}
       />
     </div>
   );
