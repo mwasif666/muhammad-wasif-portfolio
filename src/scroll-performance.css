@@ -77,12 +77,4 @@ html[data-scroll-active="true"] #journey [class*="shine"]::before {
   will-change: auto;
 }
 
-/* Keep off-screen static cards out of the expensive initial paint. Do not apply
- * containment to sticky/pinned sections: their geometry drives scroll motion. */
-#projects article {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 360px;
-}
-@media (max-width: 900px) {
-  #projects article { contain-intrinsic-size: auto 420px; }
-}
+/* Keep sticky project row geometry intact. Media is mounted on approach. */
