@@ -104,9 +104,8 @@
 
 /* ------------------------------------------------------------- act two -- */
 
-/* The quote enters from beneath the viewport, stays centred while its
-   text reveals, then leaves before the service cards enter. The timeline
-   replaces this initial resting transform once GSAP initializes. */
+/* The quote enters from beneath the viewport, reveals its words, and
+   remains centred behind the moving cards until the sticky stage ends. */
 .quote {
   z-index: 3;
   display: grid;
@@ -167,7 +166,7 @@
 
 /* ----------------------------------------------------------- act three -- */
 
-/* Service cards occupy their own phase after the quote exits. */
+/* Moving cards sit above the original sticky quote and its blue glow. */
 .rail {
   position: relative;
   z-index: 4;
