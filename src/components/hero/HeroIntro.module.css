@@ -117,3 +117,7 @@
     letter-spacing: .065em;
   }
 }
+
+@media (max-width: 520px) {
+  .kicker { -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
