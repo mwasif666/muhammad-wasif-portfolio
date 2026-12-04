@@ -14,7 +14,7 @@ import { heroReveal } from "./heroMotion";
  * back to the Cloudinary URL rather than showing nothing.
  */
 const PORTRAIT = "/muhammad-wasif-senior-full-stack-developer-karachi.jpg?v=1796402774-960";
-const PORTRAIT_FALLBACK = "https://res.cloudinary.com/agymx2xx/image/upload/f_auto,q_auto,w_960/v1796402774/muhammad-wasif-senior-full-stack-developer-karachi.png";
+const PORTRAIT_FALLBACK = "/media/cloud/agymx2xx/image/upload/f_auto,q_auto,w_960/v1796402774/muhammad-wasif-senior-full-stack-developer-karachi.png";
 const PREVIOUS_PORTRAIT = cldUrl(PORTRAIT_ID);
 
 export default function HeroPortrait() {
