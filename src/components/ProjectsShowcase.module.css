@@ -415,3 +415,5 @@
 
   .revealed { animation: none; }
 }
+
+.previewPlaceholder { position: absolute; inset: 0; display: block; background: #0b1622; pointer-events: none; }
