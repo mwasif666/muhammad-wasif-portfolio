@@ -26,7 +26,9 @@
   position: relative;
   height: 235svh;
   overflow: clip;
-  background: #010507;
+  /* Match the outgoing Why stage at the exact shared edge. */
+  --section-bridge: #0a1a2c;
+  background: var(--section-bridge);
   color: #edfaff;
   font-family: "Onest", system-ui, sans-serif;
 }
@@ -42,13 +44,13 @@
     var(--journey-pad-bottom);
   overflow: hidden;
   isolation: isolate;
+  /* Carry the blue atmosphere into the montage, then return to its
+     existing dark base. Static gradients keep scrolling compositor-friendly. */
   background:
-    radial-gradient(
-      ellipse at 50% 47%,
-      rgba(16, 92, 126, 0.12),
-      transparent 42%
-    ),
-    linear-gradient(180deg, #010405 0%, #01070a 58%, #000 100%);
+    linear-gradient(180deg, var(--section-bridge) 0%, rgba(10, 26, 44, 0) 48%),
+    radial-gradient(ellipse at 50% 24%, rgba(0, 152, 241, .14), transparent 58%),
+    radial-gradient(ellipse at 50% 47%, rgba(16, 92, 126, .12), transparent 42%),
+    linear-gradient(180deg, #07121e 0%, #01070a 58%, #000 100%);
 }
 
 .grid {
@@ -457,11 +459,14 @@
     height: auto;
     padding: 7.5rem 1rem 4.5rem;
     overflow: visible;
-    background: transparent;
+    background:
+      linear-gradient(180deg, var(--section-bridge) 0%, rgba(10, 26, 44, 0) 28rem),
+      radial-gradient(ellipse at 50% 16rem, rgba(0, 152, 241, .12), transparent 34rem),
+      #010507;
   }
 
   .grid {
-    position: fixed;
+    position: absolute;
     opacity: 0.28;
   }
 
