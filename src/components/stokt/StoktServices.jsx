@@ -181,7 +181,7 @@ function LottieArt({ art, serviceKey }) {
           loadObserver.disconnect();
           mountAnimation();
         },
-        { rootMargin: "1000px 0px", threshold: 0 },
+        { rootMargin: "180px 0px", threshold: 0 },
       );
       loadObserver.observe(host);
     }
@@ -223,7 +223,7 @@ function DeferredServiceVideo({ art, videoIndex }) {
   useEffect(() => {
     const video = ref.current;
     if (!video) return undefined;
-    const section = video.closest("section") || video;
+    const section = video;
     let timer;
     const start = () => {
       timer = window.setTimeout(() => setCanLoad(true), videoIndex * 220);
@@ -241,7 +241,7 @@ function DeferredServiceVideo({ art, videoIndex }) {
         start();
       },
       {
-        rootMargin: navigator.connection?.saveData ? "150px 0px" : "1100px 0px",
+        rootMargin: navigator.connection?.saveData ? "100px 0px" : "220px 0px",
         threshold: 0,
       },
     );
@@ -257,7 +257,7 @@ function DeferredServiceVideo({ art, videoIndex }) {
       ref={ref}
       className={styles.mobileVideo}
       src={canLoad ? art.src : undefined}
-      poster={art.poster}
+      poster={canLoad ? art.poster : undefined}
       autoPlay
       muted
       loop
