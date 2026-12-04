@@ -159,6 +159,7 @@
   will-change: transform;
 }
 
+.carousel[data-active="false"] .track,
 .carousel:hover .track {
   animation-play-state: paused;
 }
