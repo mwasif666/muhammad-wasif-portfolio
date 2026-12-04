@@ -164,6 +164,8 @@ export default function StoktAbout() {
               src={PORTRAIT}
               alt="Muhammad Wasif (Wasif Majeed), experienced web developer in Karachi, Pakistan, working in React, Next.js and TypeScript"
               draggable="false"
+              loading="lazy"
+              decoding="async"
             />
             <div className={`${styles.profileMeta} ${themeStyles.blueProfileMeta}`}>
               <strong>Muhammad Wasif</strong>
@@ -186,7 +188,7 @@ export default function StoktAbout() {
 
             <div className={bioStyles.editorialAuthor}>
               <span className={bioStyles.editorialAvatar}>
-                <img src={PORTRAIT} alt="" aria-hidden="true" />
+                <img src={PORTRAIT} alt="" aria-hidden="true" loading="lazy" decoding="async" width="48" height="48" />
               </span>
               <span className={bioStyles.editorialAuthorCopy}>
                 <strong>Muhammad Wasif</strong>
