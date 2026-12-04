@@ -61,6 +61,7 @@ export function ScrollProvider({ children }) {
       managedVideos.forEach(syncVideo);
     };
 
+    const handleVideoReady = (event) => syncVideo(event.currentTarget);
     let videoObserver = null;
     if (typeof IntersectionObserver !== 'undefined' && managedVideos.length) {
       videoObserver = new IntersectionObserver(
@@ -80,6 +81,7 @@ export function ScrollProvider({ children }) {
         // run. Stop it immediately; the observer will resume visible media.
         video.autoplay = false;
         video.pause();
+        video.addEventListener("loadeddata", handleVideoReady);
         videoObserver.observe(video);
       });
     }
@@ -163,7 +165,7 @@ export function ScrollProvider({ children }) {
       window.removeEventListener("scroll", markScrolling);
       document.removeEventListener('visibilitychange', handleVisibility);
       videoObserver?.disconnect();
-      managedVideos.forEach((video) => video.pause());
+      managedVideos.forEach((video) => { video.removeEventListener("loadeddata", handleVideoReady); video.pause(); });
       window.history.scrollRestoration = previousRestoration;
       loco?.destroy();
       locoRef.current = null;
