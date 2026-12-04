@@ -3,7 +3,6 @@ import App from './App.jsx';
 import './index.css';
 import './smooth-scroll.css';
 import './banner-themes.css';
-import './loader-background.css';
 import './about-section.css';
 import './about-dark-background.css';
 import './services-section.css';
