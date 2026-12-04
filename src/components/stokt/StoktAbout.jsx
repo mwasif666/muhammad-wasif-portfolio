@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react";
 import { cldUrl, PORTRAIT_ID } from "../../lib/cloudinary";
 import { SkeletonImage } from "../ui/SkeletonMedia";
 import AboutGlobe from "./AboutGlobe";
@@ -70,7 +71,7 @@ const experience = [
   },
 ];
 
-function ToolLogo({ tool, duplicate = false }) {
+function ToolLogo({ tool, duplicate = false, ready = false }) {
   return (
     <div
       className={logoStyles.tool}
@@ -80,7 +81,9 @@ function ToolLogo({ tool, duplicate = false }) {
       <span className={logoStyles.logoWrap}>
         <img
           className={logoStyles.logo}
-          src={tool.logo}
+          src={ready ? tool.logo : undefined}
+          width="64"
+          height="64"
           alt={duplicate ? "" : `${tool.label} logo`}
           loading="lazy"
           decoding="async"
@@ -91,6 +94,20 @@ function ToolLogo({ tool, duplicate = false }) {
 }
 
 export default function StoktAbout() {
+  const toolsRef = useRef(null);
+  const [toolsVisible, setToolsVisible] = useState(false);
+  const [toolsReady, setToolsReady] = useState(false);
+  useEffect(() => {
+    if (!toolsRef.current || typeof IntersectionObserver === "undefined") {
+      setToolsVisible(true); setToolsReady(true); return;
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      setToolsVisible(entry.isIntersecting);
+      if (entry.isIntersecting) setToolsReady(true);
+    }, { rootMargin: "160px 0px", threshold: 0 });
+    observer.observe(toolsRef.current);
+    return () => observer.disconnect();
+  }, []);
   return (
     <section
       className={`${styles.section} ${bioStyles.aboutAmbient}`}
@@ -199,16 +216,16 @@ export default function StoktAbout() {
 
           <article className={`${styles.toolboxCard} ${themeStyles.blueToolbox} ${logoStyles.toolboxDockCard} ${logoStyles.toolboxFullRow}`}>
             <div className={logoStyles.dockStage}>
-              <div className={logoStyles.carousel} aria-label="Everyday tools">
+              <div ref={toolsRef} data-active={toolsVisible} className={logoStyles.carousel} aria-label="Everyday tools">
                 <div className={logoStyles.track}>
                   <div className={logoStyles.group}>
                     {tools.map((tool) => (
-                      <ToolLogo key={`primary-${tool.label}`} tool={tool} />
+                      <ToolLogo key={`primary-${tool.label}`} tool={tool} ready={toolsReady} />
                     ))}
                   </div>
                   <div className={logoStyles.group} aria-hidden="true">
                     {tools.map((tool) => (
-                      <ToolLogo key={`duplicate-${tool.label}`} tool={tool} duplicate />
+                      <ToolLogo key={`duplicate-${tool.label}`} tool={tool} ready={toolsReady} duplicate />
                     ))}
                   </div>
                 </div>
