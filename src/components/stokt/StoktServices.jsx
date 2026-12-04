@@ -37,7 +37,7 @@ const services = [
       "I start with the mobile experience and build up. Clear navigation, comfortable touch targets and fast loading matter on every screen, including stores such as Hunza Dry Fruits Basket.",
     art: {
       type: "video",
-      src: "https://res.cloudinary.com/agymx2xx/video/upload/v1787151950/taxi-app-transparent-browser.webm",
+      src: "/media/cloud/agymx2xx/video/upload/v1787151950/taxi-app-transparent-browser.webm",
       fit: "bottom",
     },
   },
