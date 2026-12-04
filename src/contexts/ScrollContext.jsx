@@ -146,13 +146,12 @@ export function ScrollProvider({ children }) {
 
     let started = false;
     const startSmoothScroll = () => {
-      if (started || disposed || reducedMotion.matches) return;
+      if (started || disposed || reducedMotion.matches || window.matchMedia("(pointer: coarse)").matches) return;
       started = true;
       setupLocomotive().catch((error) => console.warn("Smooth scroll unavailable:", error));
     };
     // Native scrolling works immediately. Load the enhancement only on scroll intent.
     window.addEventListener("wheel", startSmoothScroll, { passive: true, once: true });
-    window.addEventListener("touchstart", startSmoothScroll, { passive: true, once: true });
     window.addEventListener("scroll", markScrolling, { passive: true });
 
     return () => {
@@ -161,7 +160,6 @@ export function ScrollProvider({ children }) {
       delete root.dataset.scrollActive;
       window.removeEventListener('pageshow', resetOnPageShow);
       window.removeEventListener("wheel", startSmoothScroll);
-      window.removeEventListener("touchstart", startSmoothScroll);
       window.removeEventListener("scroll", markScrolling);
       document.removeEventListener('visibilitychange', handleVisibility);
       videoObserver?.disconnect();
