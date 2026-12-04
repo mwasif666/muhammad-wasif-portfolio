@@ -21,6 +21,7 @@ const proxyTo = (transform, portrait = PORTRAIT) => ({
 });
 
 const seoImages = {
+  '/media/cloud': { target: CLOUDINARY, changeOrigin: true, rewrite: (url) => url.replace(/^\/media\/cloud/, ''), configure: (proxy) => proxy.on('proxyRes', (response) => { delete response.headers['set-cookie']; }) },
   '/muhammad-wasif-senior-full-stack-developer-karachi.jpg': proxyTo('f_auto,q_auto,w_960', 'v1796402774/muhammad-wasif-senior-full-stack-developer-karachi.png'),
   '/muhammad-wasif-full-stack-developer-og.jpg': proxyTo('f_jpg,q_auto,c_fill,w_1200,h_630,g_auto'),
 };
