@@ -120,7 +120,14 @@ export function useGitHubActivity(username) {
     };
     const onOnline = () => void refresh();
 
-    void refresh();
+    // The contribution request is noncritical; yield the first paint and use idle time.
+    let idleId = null;
+    let frame = requestAnimationFrame(() => {
+      frame = requestAnimationFrame(() => {
+        if (typeof window.requestIdleCallback === "function") idleId = window.requestIdleCallback(() => void refresh(), { timeout: 1500 });
+        else void refresh();
+      });
+    });
     const timer = window.setInterval(refresh, REFRESH_INTERVAL);
     window.addEventListener("focus", onFocus);
     window.addEventListener("online", onOnline);
@@ -128,6 +135,8 @@ export function useGitHubActivity(username) {
 
     return () => {
       active = false;
+      cancelAnimationFrame(frame);
+      if (idleId !== null) window.cancelIdleCallback?.(idleId);
       window.clearInterval(timer);
       controller?.abort();
       window.removeEventListener("focus", onFocus);
