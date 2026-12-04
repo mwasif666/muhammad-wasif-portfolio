@@ -63,11 +63,10 @@ html[data-scroll-active="true"] .skeleton-tint {
   animation-play-state: paused !important;
 }
 
-/* Pause decorative perpetual animations while scroll-driven motion has priority.
- * The scroll-triggered card/timeline transitions still run normally. */
-html[data-scroll-active="true"] #developer-systems [class*="apiTrack"],
+/* Keep the scanner's technology tracks and green scanning beam moving while
+ * scrolling. Their own visibility gate still pauses them offscreen and their
+ * reduced-motion rule remains intact. Other decorative motion stays throttled. */
 html[data-scroll-active="true"] #developer-systems [class*="capabilityTrack"],
-html[data-scroll-active="true"] #developer-systems [class*="gradientShapeTwo"],
 html[data-scroll-active="true"] #journey [class*="shine"]::before {
   animation-play-state: paused !important;
 }
