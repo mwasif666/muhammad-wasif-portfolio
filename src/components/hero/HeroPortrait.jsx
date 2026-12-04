@@ -27,8 +27,8 @@ export default function HeroPortrait() {
       <img
         src={src}
         alt="Muhammad Wasif (Wasif Majeed), senior front-end developer in Karachi, Pakistan, working in React, Next.js and TypeScript"
-        width="1248"
-        height="1248"
+        width="960"
+        height="960"
         draggable="false"
         decoding="async"
         fetchPriority="high"
