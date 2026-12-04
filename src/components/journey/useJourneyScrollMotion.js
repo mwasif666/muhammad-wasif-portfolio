@@ -117,7 +117,7 @@ export default function useJourneyScrollMotion({
         : new IntersectionObserver(
             ([entry]) => {
               active = entry.isIntersecting;
-              if (active) schedule();
+              if (active) { section.dataset.mediaReady = "true"; schedule(); }
               else if (frame) {
                 window.cancelAnimationFrame(frame);
                 frame = 0;
@@ -130,6 +130,7 @@ export default function useJourneyScrollMotion({
       visibilityObserver.observe(section);
     } else {
       active = true;
+      section.dataset.mediaReady = "true";
       update();
     }
 
