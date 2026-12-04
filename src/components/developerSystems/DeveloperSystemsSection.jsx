@@ -122,10 +122,12 @@ export default function DeveloperSystemsSection() {
 
           <div className={styles.industryWrapper}>
             <div className={styles.apiMarquee} aria-label="Full stack development technologies and capabilities">
-              <div className={styles.apiMarqueeInner}>
-                {ROW_SPEEDS.map((speed, index) => (
-                  <ApiMarqueeRow key={`${speed}-${index}`} speed={speed} index={index} />
-                ))}
+              <div className={styles.apiFlow}>
+                <div className={styles.apiMarqueeInner}>
+                  {ROW_SPEEDS.map((speed, index) => (
+                    <ApiMarqueeRow key={`${speed}-${index}`} speed={speed} index={index} />
+                  ))}
+                </div>
               </div>
 
               <div className={styles.gradientShape} aria-hidden="true">
