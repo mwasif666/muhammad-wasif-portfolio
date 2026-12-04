@@ -10,6 +10,22 @@
     {
       "source": "/muhammad-wasif-full-stack-developer-og.jpg",
       "destination": "https://res.cloudinary.com/agymx2xx/image/upload/f_jpg,q_auto,c_fill,w_1200,h_630,g_auto/wasif-portfolio/muhammad-wasif-wasif-majeed-senior-full-stack-developer-karachi"
+    },
+    {
+      "source": "/media/cloud/agymx2xx/image/upload/:asset*",
+      "destination": "https://res.cloudinary.com/agymx2xx/image/upload/:asset*"
+    },
+    {
+      "source": "/media/cloud/agymx2xx/video/upload/:asset*",
+      "destination": "https://res.cloudinary.com/agymx2xx/video/upload/:asset*"
+    },
+    {
+      "source": "/media/cloud/dsjxs1umc/image/upload/:asset*",
+      "destination": "https://res.cloudinary.com/dsjxs1umc/image/upload/:asset*"
+    },
+    {
+      "source": "/media/cloud/dsjxs1umc/video/upload/:asset*",
+      "destination": "https://res.cloudinary.com/dsjxs1umc/video/upload/:asset*"
     }
   ],
   "headers": [
