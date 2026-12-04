@@ -76,19 +76,20 @@ function ToolLogo({ tool, duplicate = false, ready = false }) {
   return (
     <div
       className={logoStyles.tool}
+      role="img"
       aria-label={duplicate ? undefined : tool.label}
       aria-hidden={duplicate || undefined}
     >
       <span className={logoStyles.logoWrap}>
-        <img
+        {ready && <img
           className={logoStyles.logo}
-          src={ready ? tool.logo : undefined}
+          src={tool.logo}
           width="64"
           height="64"
-          alt={duplicate ? "" : `${tool.label} logo`}
+          alt=""
           loading="lazy"
           decoding="async"
-        />
+        />}
       </span>
     </div>
   );
