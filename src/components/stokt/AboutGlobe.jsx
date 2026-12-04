@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import styles from "./AboutGlobe.module.css";
-import freelanceMap from "../../assets/freelance-countries.json";
 import { freelanceCountries } from "../../lib/freelanceCountries";
 
 // Land coastline and dotted pattern were pre-generated at build time from
@@ -76,8 +75,8 @@ function loadGlobeData() {
 /** Warm from the homepage after first paint; share the same promise on entry. */
 export function preloadGlobe() {
   if (!globePreparePromise) {
-    globePreparePromise = Promise.all([loadD3(), loadGlobeData()])
-      .then(([d3, { land, dots }]) => ({ d3, land, dots }))
+    globePreparePromise = Promise.all([loadD3(), loadGlobeData(), import("../../assets/freelance-countries.json")])
+      .then(([d3, { land, dots }, map]) => ({ d3, land, dots, freelanceMap: map.default }))
       .catch((error) => {
         globePreparePromise = null;
         throw error;
@@ -108,6 +107,7 @@ export default function AboutGlobe() {
     let lastFrame = 0;
     let d3;
     let land;
+    let freelanceMap;
     let dots = [];
     let context;
     let projection;
@@ -311,14 +311,14 @@ export default function AboutGlobe() {
           animationFrame = 0;
         }
       },
-      { rootMargin: "850px 0px", threshold: 0 },
+      { rootMargin: "0px", threshold: 0 },
     );
 
     async function init() {
       if (initialized) return;
       initialized = true;
       try {
-        ({ d3, land, dots } = await preloadGlobe());
+        ({ d3, land, dots, freelanceMap } = await preloadGlobe());
         if (destroyed) return;
 
         sizeCanvas();
