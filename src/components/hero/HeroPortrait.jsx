@@ -14,6 +14,7 @@ import { heroReveal } from "./heroMotion";
  * back to the Cloudinary URL rather than showing nothing.
  */
 const PORTRAIT = "/muhammad-wasif-senior-full-stack-developer-karachi.jpg?v=1796402774-960";
+const PORTRAIT_MOBILE = "/muhammad-wasif-senior-full-stack-developer-karachi-mobile.webp?v=1796402774";
 const PORTRAIT_FALLBACK = "/media/cloud/agymx2xx/image/upload/f_auto,q_auto,w_960/v1796402774/muhammad-wasif-senior-full-stack-developer-karachi.png";
 const PREVIOUS_PORTRAIT = cldUrl(PORTRAIT_ID);
 
@@ -24,6 +25,8 @@ export default function HeroPortrait() {
     <div className={clsx(heroReveal("delay-[200ms]"), styles.wrap)}>
       <div className={styles.glow} aria-hidden="true" />
       <div className={styles.rim} aria-hidden="true" />
+      <picture className={styles.picture}>
+        {src === PORTRAIT && <source media="(max-width: 520px)" srcSet={PORTRAIT_MOBILE} />}
       <img
         src={src}
         alt="Muhammad Wasif (Wasif Majeed), senior front-end developer in Karachi, Pakistan, working in React, Next.js and TypeScript"
@@ -37,6 +40,7 @@ export default function HeroPortrait() {
         // fallback cannot loop.
         onError={() => setSrc((current) => current === PORTRAIT ? PORTRAIT_FALLBACK : PREVIOUS_PORTRAIT)}
       />
+      </picture>
     </div>
   );
 }
