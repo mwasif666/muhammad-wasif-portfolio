@@ -267,3 +267,7 @@
 @media (prefers-reduced-motion: reduce) {
   .headingBlock, .portraitWrap, .stats, .pitch, .activity { opacity: 1; transform: none; transition: none; }
 }
+
+@media (max-width: 520px) {
+  .portraitImg { filter: saturate(.74) contrast(1.04); }
+}
