@@ -39,7 +39,7 @@ function buildWeeks(contributions) {
   );
 }
 
-export function useGitHubActivity(username) {
+export function useGitHubActivity(username, enabled = true) {
   const [state, setState] = useState({
     contributions: [],
     yearTotal: null,
@@ -52,6 +52,7 @@ export function useGitHubActivity(username) {
   });
 
   useEffect(() => {
+    if (!enabled) return undefined;
     // This endpoint is deliberately restricted server-side to the site's
     // actual GitHub account; it requires no exposed token in the browser.
     if (username !== "mwasif666") {
@@ -143,7 +144,7 @@ export function useGitHubActivity(username) {
       window.removeEventListener("online", onOnline);
       document.removeEventListener("visibilitychange", onVisibility);
     };
-  }, [username]);
+  }, [username, enabled]);
 
   const weeks = useMemo(
     () => buildWeeks(state.contributions),
